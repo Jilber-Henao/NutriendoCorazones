@@ -1,0 +1,419 @@
+
+
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Social: Nutriendo Vidas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;700&family=Azeret+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+/* 1. CONFIGURACIÓN BASE (THEME 3 - WARM/ANALOG) */
+html, body, * {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #f3f4f6;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  color: #333;
+  font-family: 'Arimo', sans-serif;
+}
+
+/* Contenedor Principal de la Diapositiva */
+.slide-container {
+  align-items: center;
+  background-color: #fff8eb; /* Fondo crema cálido */
+  border-radius: 30px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  height: 720px;
+  justify-content: center;
+  overflow: hidden;
+  padding: 60px;
+  position: relative;
+  width: 1280px;
+}
+
+/* Decoración de Fondo (Abstracta) */
+.slide-container::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(255,228,196,0.6) 0%, rgba(255,248,235,0) 70%);
+    z-index: 0;
+    border-radius: 50%;
+}
+.slide-container::after {
+    content: '';
+    position: absolute;
+    bottom: -50px;
+    left: -50px;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(230,220,200,0.4) 0%, rgba(255,248,235,0) 70%);
+    z-index: 0;
+    border-radius: 50%;
+}
+
+.slide-container > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Tipografía */
+h1, h2, h3 {
+    font-weight: 700;
+    color: #4a4036; /* Marrón oscuro suave */
+    margin: 0;
+}
+
+p, li, td, th {
+    color: #5d554a;
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+.slide-title {
+  font-size: 48px;
+  width: 100%;
+  margin-bottom: 40px;
+  text-align: left;
+  border-bottom: 3px solid #e0d8c8;
+  padding-bottom: 20px;
+}
+
+/* 2. LAYOUTS ESPECÍFICOS */
+
+/* Title Layout */
+.title-layout {
+  background-color: #fffaf1;
+  border-radius: 40px;
+  border: 1px solid #dcd3c3;
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  height: 80%;
+  width: 90%;
+  position: relative;
+}
+
+.title-layout h1 {
+    font-size: 72px;
+    margin-bottom: 20px;
+    color: #8c5e38;
+}
+
+.title-layout .subtitle {
+    font-family: 'Azeret Mono', monospace;
+    font-size: 24px;
+    color: #7a7065;
+}
+
+/* Text Only Layout (Centrado) */
+.text-only-layout {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start; /* Alineado a la izquierda para lectura fácil, pero centrado en el slide */
+  height: 100%;
+  width: 80%; /* Ancho controlado para legibilidad */
+  margin: 0 auto;
+}
+
+.content-area {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    flex-grow: 1;
+    justify-content: center;
+}
+
+/* Tiled Layout with Icons */
+.tiled-content {
+  display: flex;
+  gap: 30px;
+  width: 100%;
+  align-items: stretch;
+}
+
+.tile {
+  background-color: #fff;
+  border: 1px solid #e6decb;
+  border-radius: 20px;
+  padding: 30px;
+  flex: 1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tile .icon {
+  font-size: 48px;
+  color: #d97706; /* Ámbar cálido */
+  margin-bottom: 20px;
+  background: #fef3c7;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.tile h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+/* Two Column Tiled Text (para Recolección) */
+.two-column.tiled {
+    display: flex;
+    gap: 50px;
+    width: 100%;
+    height: 100%;
+    align-items: stretch; /* Estirar altura */
+}
+
+.two-column.tiled > div {
+    flex: 1;
+    background-color: #fff;
+    border: 1px solid #e6decb;
+    border-radius: 20px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* Contenido arriba */
+}
+.two-column.tiled h3 {
+    color: #d97706;
+    margin-bottom: 20px;
+    font-size: 28px;
+}
+
+/* Timeline */
+.timeline-layout {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  width: 90%;
+  margin-top: 50px;
+}
+.timeline-line {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background-color: #d6cfc2;
+    z-index: 0;
+}
+.timeline-item {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    background: #fff8eb;
+    padding: 0 10px;
+}
+.timeline-dot {
+    width: 30px;
+    height: 30px;
+    background-color: #d97706;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    border: 4px solid #fff;
+}
+.timeline-content h3 {
+    font-size: 20px;
+    color: #d97706;
+}
+
+/* Bullet Lists */
+ul {
+    padding-left: 20px;
+}
+ul li {
+    margin-bottom: 20px; /* Un poco más de espacio ya que no hay imagenes */
+    list-style-type: none;
+    position: relative;
+    padding-left: 30px;
+    font-size: 24px; /* Texto más grande para llenar espacio */
+}
+ul li::before {
+    content: '•';
+    color: #d97706;
+    font-size: 40px;
+    position: absolute;
+    left: 0;
+    top: -10px;
+}
+
+/* Estilos específicos para centrar contenido cuando no hay imagenes */
+.centered-text-block {
+    background-color: rgba(255, 255, 255, 0.5);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid #e6decb;
+}
+
+    </style>
+</head>
+<body>
+
+<!-- Slide 1: Title -->
+<div class="slide-container" id="slide1">
+    <div class="title-layout">
+        <h1>Nutriendo Corazones</h1>
+        <p class="subtitle">Proyecto de Alimentación para el Adulto Mayor</p>
+        <p style="margin-top: 30px; font-size: 18px;">Uniendo esfuerzos para brindar bienestar a quienes nos cuidaron</p>
+    </div>
+</div>
+
+<!-- Slide 2: Mission (Introduction) - Ajustado a texto centrado -->
+<div class="slide-container" id="slide2">
+    <h2 class="slide-title">Nuestra Misión</h2>
+    <div class="content-area">
+        <div class="text-only-layout centered-text-block">
+            <ul>
+                <li><strong>Propósito:</strong> Garantizar una alimentación digna, saludable y balanceada para los residentes del Ancianato San José.</li>
+                <li><strong>Más que comida:</strong> No solo entregamos alimentos; entregamos compañía, respeto y cariño a nuestros abuelos.</li>
+                <li><strong>Comunidad:</strong> Crear una red de apoyo solidaria donde cada miembro aporta su grano de arena para el bienestar común.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 3: Process Overview - Iconos mantenidos como elementos gráficos -->
+<div class="slide-container" id="slide3">
+    <h2 class="slide-title">¿Cómo Funciona?</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+                <h3>1. Recolección</h3>
+                <p>Aporte mensual de los miembros del proyecto mediante canales digitales seguros.</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-cart-shopping"></i></div>
+                <h3>2. La Compra</h3>
+                <p>Selección de productos frescos y nutritivos en mercados locales para maximizar el presupuesto.</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-truck-fast"></i></div>
+                <h3>3. La Entrega</h3>
+                <p>Transporte y distribución personal en el ancianato, compartiendo tiempo de calidad.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 4: Step 1 - Collection -->
+<div class="slide-container" id="slide4">
+    <h2 class="slide-title">Paso 1: Recolección de Fondos</h2>
+    <div class="content-area">
+        <div class="two-column tiled">
+            <div>
+                <h3>Mecanismo de Aporte</h3>
+                <p>Cada miembro del grupo se compromete a una cuota mensual fija. La transparencia es clave.</p>
+                <ul style="margin-top: 20px;">
+                    <li><strong>Valor:</strong> Cuota voluntaria desde $20.000 COP.</li>
+                    <li><strong>Canales:</strong> Nequi, Daviplata o Transferencia Bancaria.</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Organización</h3>
+                <p>Se lleva un registro detallado de cada ingreso.</p>
+                <ul style="margin-top: 20px;">
+                    <li><strong>Fecha Límite:</strong> Los primeros 5 días de cada mes.</li>
+                    <li><strong>Confirmación:</strong> Envío de comprobante al grupo de WhatsApp oficial.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 5: Step 2 - Purchasing - Ajustado a texto completo -->
+<div class="slide-container" id="slide5">
+    <h2 class="slide-title">Paso 2: La Compra</h2>
+    <div class="content-area">
+        <div class="text-only-layout centered-text-block">
+            <p style="font-size: 24px; margin-bottom: 30px;"><strong>Priorizamos la calidad nutricional y la economía local.</strong> Un equipo de 2 voluntarios se encarga mensualmente de visitar la plaza de mercado mayorista.</p>
+            <ul style="margin-top: 20px;">
+                <li><strong>Frescura:</strong> Frutas y verduras de temporada directamente del campo.</li>
+                <li><strong>Nutrición:</strong> Inclusión de proteínas magras y granos esenciales recomendados por nutricionistas.</li>
+                <li><strong>Ahorro:</strong> Negociación directa con proveedores para obtener mejores precios por volumen.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 6: Step 3 - Delivery - Ajustado a texto completo -->
+<div class="slide-container" id="slide6">
+    <h2 class="slide-title">Paso 3: La Entrega</h2>
+    <div class="content-area">
+        <div class="text-only-layout centered-text-block">
+            <h3 style="color: #d97706; margin-bottom: 20px;">Logística y Corazón</h3>
+            <p style="font-size: 24px; margin-bottom: 30px;">El momento más esperado del mes. No solo dejamos cajas, dejamos sonrisas.</p>
+            <ul>
+                <li><strong>Transporte:</strong> Vehículos particulares de voluntarios llevan la carga.</li>
+                <li><strong>Interacción:</strong> Se dedica una tarde para conversar y acompañar a los abuelos durante la entrega.</li>
+                <li><strong>Verificación:</strong> Se firma un acta de entrega con la administración del hogar para asegurar el control.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 7: Timeline -->
+<div class="slide-container" id="slide7">
+    <h2 class="slide-title">Cronograma Mensual</h2>
+    <div class="content-area" style="display: flex; flex-direction: column; align-items: center;">
+        <div class="timeline-layout">
+            <div class="timeline-line"></div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Día 1-5</h3>
+                    <p>Recaudo</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Día 6-7</h3>
+                    <p>Planificación</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Día 8</h3>
+                    <p>Compra</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Día 9</h3>
+                    <p>Entrega</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
